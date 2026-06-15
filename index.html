@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran: Kerajaan Pajang</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        pajang: {
+                            gold: '#D4AF37',
+                            dark: '#1A2F2C', // Deep forest green/teal
+                            light: '#F8F9FA',
+                            accent: '#8B2635' // Deep red
+                        }
+                    },
+                    aspectRatio: {
+                        '16/9': '16 / 9',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f172a; /* Dark slate backdrop */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* 16:9 Container styling */
+        .mockup-container {
+            width: 100vw;
+            max-width: 1600px; /* Max width to maintain usability on huge screens */
+            aspect-ratio: 16 / 9;
+            background-color: white;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            display: flex;
+            position: relative;
+        }
+
+        /* Custom scrollbar for the left panel */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        /* Islamic Pattern Overlay for headers */
+        .islamic-pattern {
+            background-color: #1A2F2C;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Quiz Styles */
+        .quiz-option {
+            transition: all 0.2s ease;
+        }
+        .quiz-option.selected {
+            border-color: #D4AF37;
+            background-color: #fefce8;
+        }
+        .quiz-option.correct {
+            border-color: #22c55e;
+            background-color: #f0fdf4;
+            color: #15803d;
+        }
+        .quiz-option.wrong {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+            color: #b91c1c;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mockup-container rounded-lg md:rounded-2xl m-0 md:m-4">
+        
+        <!-- LEFT PANEL: Content (50% width) -->
+        <div class="w-1/2 h-full flex flex-col bg-white border-r border-gray-200 z-10 relative">
+            
+            <!-- Header section -->
+            <header class="islamic-pattern text-white p-6 shadow-md shrink-0">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-xs font-semibold tracking-wider text-pajang-gold uppercase">Sejarah Kelas X - Fase E</span>
+                    <span class="text-xs text-gray-300">Penyusun: Ana Wijayanti, S.Pd.</span>
+                </div>
+                <h1 class="text-3xl font-serif font-bold text-pajang-gold drop-shadow-sm">Kerajaan Pajang</h1>
+                <p class="text-sm text-gray-200 mt-1">SMAN 1 Gending</p>
+            </header>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex border-b border-gray-200 shrink-0 bg-gray-50">
+                <button onclick="switchTab('tujuan')" id="tab-tujuan" class="flex-1 py-3 text-sm font-semibold text-pajang-dark border-b-2 border-pajang-gold hover:bg-gray-100 transition">Tujuan</button>
+                <button onclick="switchTab('materi')" id="tab-materi" class="flex-1 py-3 text-sm font-medium text-gray-500 border-b-2 border-transparent hover:text-pajang-dark hover:bg-gray-100 transition">Materi</button>
+                <button onclick="switchTab('evaluasi')" id="tab-evaluasi" class="flex-1 py-3 text-sm font-medium text-gray-500 border-b-2 border-transparent hover:text-pajang-dark hover:bg-gray-100 transition">Evaluasi</button>
+            </nav>
+
+            <!-- Scrollable Content Area -->
+            <div class="flex-1 overflow-y-auto custom-scrollbar p-6 bg-pajang-light">
+                
+                <!-- TAB 1: Tujuan Pembelajaran -->
+                <div id="content-tujuan" class="fade-in">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-pajang-gold/20 flex items-center justify-center text-pajang-gold">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        </div>
+                        <h2 class="text-xl font-serif font-bold text-pajang-dark">Tujuan Pembelajaran</h2>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 text-gray-700 leading-relaxed">
+                        <p class="mb-4">Melalui media pembelajaran interaktif ini, peserta didik kelas X Fase E diharapkan mampu:</p>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <span class="text-pajang-gold mr-2 font-bold">1.</span>
+                                <span><strong>Menganalisis sejarah berdirinya</strong> Kerajaan Pajang sebagai penerus hegemoni Demak di pedalaman Jawa.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-pajang-gold mr-2 font-bold">2.</span>
+                                <span><strong>Mengevaluasi masa kejayaan</strong> Kerajaan Pajang di bawah kepemimpinan Sultan Hadiwijaya (Jaka Tingkir), termasuk ekspansi wilayah dan kebijakan agrarisnya.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-pajang-gold mr-2 font-bold">3.</span>
+                                <span><strong>Mengidentifikasi faktor kemunduran</strong> Kerajaan Pajang dan perpindahan pusat kekuasaan ke Kesultanan Mataram.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-pajang-gold mr-2 font-bold">4.</span>
+                                <span><strong>Mengambil hikmah dan nilai kepemimpinan</strong> dari tokoh Sultan Hadiwijaya untuk diterapkan dalam kehidupan masa kini.</span>
+                            </li>
+                        </ul>
+                        <div class="mt-6 p-4 bg-blue-50 border-l-4 border-blue-400 rounded-r-lg text-sm text-blue-800">
+                            <strong>Petunjuk:</strong> Pelajari urian materi di tab selanjutnya, jelajahi simulasi 3D di layar sebelah kanan, dan kerjakan soal evaluasi untuk mengukur pemahamanmu.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: Uraian Materi -->
+                <div id="content-materi" class="hidden fade-in">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-pajang-gold/20 flex items-center justify-center text-pajang-gold">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                        </div>
+                        <h2 class="text-xl font-serif font-bold text-pajang-dark">Uraian Materi</h2>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100">
+                            <h3 class="text-lg font-bold text-pajang-dark mb-2 border-b pb-2">Awal Mula Kerajaan Pajang</h3>
+                            <p class="text-sm text-gray-700 leading-relaxed text-justify mb-3">
+                                Kerajaan Pajang (1568-1586 M) adalah kerajaan Islam pertama yang terletak di pedalaman Jawa (sekarang sekitar Surakarta). Pajang merupakan pewaris takhta Kesultanan Demak. Setelah konflik berdarah di Demak yang menewaskan Arya Penangsang, takhta beralih kepada <strong>Jaka Tingkir</strong> (menantu Sultan Trenggono) yang kemudian memindahkan pusat pemerintahan dari pesisir Demak ke pedalaman Pajang.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100">
+                            <h3 class="text-lg font-bold text-pajang-dark mb-2 border-b pb-2">Masa Kejayaan: Sultan Hadiwijaya</h3>
+                            <p class="text-sm text-gray-700 leading-relaxed text-justify mb-3">
+                                Jaka Tingkir dinobatkan sebagai Raja Pajang dengan gelar <strong>Sultan Hadiwijaya</strong> pada tahun 1568. Di bawah kepemimpinannya, Pajang mencapai puncak kejayaan. Karakteristik kepemimpinannya meliputi:
+                            </p>
+                            <ul class="list-disc pl-5 text-sm text-gray-700 space-y-2 mb-3 text-justify">
+                                <li><strong>Ekspansi Wilayah:</strong> Berhasil menundukkan daerah-daerah penting di Jawa Timur, seperti Madiun (1580), Blora, dan Kediri (1577). Pada 1581, raja-raja Jawa Timur mengakui kedaulatan Pajang melalui pertemuan yang dimediasi oleh Sunan Prapen dari Giri Kedaton.</li>
+                                <li><strong>Ekonomi Agraris:</strong> Mengubah fokus dari maritim (zaman Demak) menjadi kerajaan agraris yang kuat. Pajang menjadi lumbung padi besar berkat sistem irigasi sungai Bengawan Solo.</li>
+                                <li><strong>Sosial Budaya:</strong> Kesusastraan dan kesenian keraton yang berkembang di pesisir Demak perlahan diperkenalkan ke pedalaman Jawa, memadukan kebudayaan Islam dengan tradisi Jawa (Islam Kejawen).</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100">
+                            <h3 class="text-lg font-bold text-pajang-dark mb-2 border-b pb-2">Kemunduran dan Akhir Pajang</h3>
+                            <p class="text-sm text-gray-700 leading-relaxed text-justify">
+                                Sepulang dari peperangan melawan anak angkatnya sendiri (Sutawijaya dari Mataram), Sultan Hadiwijaya jatuh sakit dan wafat (1582). Terjadi perebutan takhta antara Arya Pangiri (menantu) dan Pangeran Benawa (putra mahkota). Konflik ini melemahkan Pajang. Akhirnya, dengan bantuan Sutawijaya, Pangeran Benawa naik takhta singkat sebelum akhirnya Pajang diserahkan menjadi daerah bawahan (kadipaten) Kesultanan Mataram pada tahun 1586.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: Evaluasi -->
+                <div id="content-evaluasi" class="hidden fade-in pb-10">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-pajang-gold/20 flex items-center justify-center text-pajang-gold">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+                        </div>
+                        <h2 class="text-xl font-serif font-bold text-pajang-dark">Evaluasi Pemahaman</h2>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 mb-4">
+                        <p class="text-sm text-gray-600 mb-4">Pilih satu jawaban yang paling tepat untuk setiap pertanyaan di bawah ini.</p>
+                        
+                        <div id="quiz-container" class="space-y-8">
+                            <!-- Questions will be injected here by JS -->
+                        </div>
+
+                        <div class="mt-8 border-t pt-6 text-center">
+                            <button id="btn-submit-quiz" onclick="checkQuiz()" class="bg-pajang-dark hover:bg-gray-800 text-white font-bold py-3 px-8 rounded-full transition shadow-md">
+                                Cek Jawaban
+                            </button>
+                            <div id="quiz-result" class="mt-4 font-bold text-lg hidden"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL: 3D/AR Assemblr EDU Iframe Container (50% width) -->
+        <div class="w-1/2 h-full bg-black relative flex flex-col items-center justify-center overflow-hidden">
+            
+            <!-- Iframe Container - Made to fill the entire right half -->
+            <div class="absolute inset-0 w-full h-full z-10">
+                <iframe src="https://viewer.assemblrworld.com/Embed/-PswiwQQW7Z5TbxpoJrq" width="100%" height="100%" frameborder="0" allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" allowfullscreen></iframe>
+            </div>
+
+            <!-- Subtle overlay gradient to blend edges if needed -->
+            <div class="absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white to-transparent opacity-10 pointer-events-none z-20"></div>
+        </div>
+
+    </div>
+
+    <script>
+        // Tab Navigation Logic
+        function switchTab(tabId) {
+            // Hide all contents
+            document.getElementById('content-tujuan').classList.add('hidden');
+            document.getElementById('content-materi').classList.add('hidden');
+            document.getElementById('content-evaluasi').classList.add('hidden');
+            
+            // Reset tab styling
+            const tabs = ['tujuan', 'materi', 'evaluasi'];
+            tabs.forEach(t => {
+                const el = document.getElementById(`tab-${t}`);
+                el.classList.remove('text-pajang-dark', 'border-pajang-gold');
+                el.classList.add('text-gray-500', 'border-transparent');
+            });
+
+            // Show selected content
+            const content = document.getElementById(`content-${tabId}`);
+            content.classList.remove('hidden');
+            
+            // Re-trigger animation
+            content.classList.remove('fade-in');
+            void content.offsetWidth; // trigger reflow
+            content.classList.add('fade-in');
+
+            // Set active tab styling
+            const activeTab = document.getElementById(`tab-${tabId}`);
+            activeTab.classList.remove('text-gray-500', 'border-transparent');
+            activeTab.classList.add('text-pajang-dark', 'border-pajang-gold');
+        }
+
+        // Quiz Logic
+        const quizData = [
+            {
+                question: "1. Kerajaan Pajang merupakan pewaris takhta dari kerajaan Islam sebelumnya yang berpusat di pesisir utara Jawa. Kerajaan yang dimaksud adalah...",
+                options: ["A. Kerajaan Mataram Islam", "B. Kerajaan Cirebon", "C. Kerajaan Demak", "D. Kerajaan Banten", "E. Kerajaan Majapahit"],
+                correctAnswer: 2 // Index of C
+            },
+            {
+                question: "2. Pendiri sekaligus raja pertama Kesultanan Pajang yang memindahkan pusat pemerintahan ke daerah pedalaman Jawa adalah...",
+                options: ["A. Arya Penangsang", "B. Sutawijaya", "C. Pangeran Benawa", "D. Jaka Tingkir (Sultan Hadiwijaya)", "E. Sunan Prawoto"],
+                correctAnswer: 3 // Index of D
+            },
+            {
+                question: "3. Pada masa pemerintahan Sultan Hadiwijaya, corak ekonomi kerajaan mengalami perubahan signifikan dibandingkan masa pendahulunya. Basis perekonomian Kerajaan Pajang bertumpu pada sektor...",
+                options: ["A. Maritim dan Perdagangan Laut", "B. Agraris dan Pertanian", "C. Industri Manufaktur", "D. Pertambangan Logam", "E. Perdagangan Rempah-rempah Internasional"],
+                correctAnswer: 1 // Index of B
+            },
+            {
+                question: "4. Salah satu bukti keberhasilan diplomasi Sultan Hadiwijaya pada tahun 1581 adalah diakuinya kedaulatan Pajang oleh raja-raja di Jawa Timur. Pertemuan penting tersebut dimediasi oleh tokoh agama, yaitu...",
+                options: ["A. Sunan Kalijaga", "B. Sunan Kudus", "C. Sunan Prapen dari Giri Kedaton", "D. Sunan Ampel", "E. Sunan Gunung Jati"],
+                correctAnswer: 2 // Index of C
+            },
+            {
+                question: "5. Kemunduran Kerajaan Pajang berawal dari konflik perebutan takhta sepeninggal Sultan Hadiwijaya. Kekuasaan Pajang akhirnya berakhir dan wilayahnya menjadi kadipaten bawahan dari kerajaan baru, yaitu...",
+                options: ["A. Kesultanan Mataram Islam di bawah Sutawijaya", "B. Kesultanan Banten", "C. Kerajaan Gowa Tallo", "D. Kesultanan Yogyakarta", "E. Kerajaan Demak yang bangkit kembali"],
+                correctAnswer: 0 // Index of A
+            }
+        ];
+
+        let userAnswers = new Array(quizData.length).fill(null);
+        let quizSubmitted = false;
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            quizData.forEach((q, qIndex) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'mb-6';
+                
+                const questionText = document.createElement('p');
+                questionText.className = 'font-semibold text-gray-800 mb-3 text-sm';
+                questionText.textContent = q.question;
+                questionDiv.appendChild(questionText);
+
+                const optionsContainer = document.createElement('div');
+                optionsContainer.className = 'space-y-2 pl-4';
+
+                q.options.forEach((opt, optIndex) => {
+                    const optBtn = document.createElement('button');
+                    optBtn.id = `q${qIndex}_opt${optIndex}`;
+                    optBtn.className = 'quiz-option w-full text-left p-3 rounded-lg border border-gray-200 text-sm hover:bg-gray-50 focus:outline-none';
+                    optBtn.textContent = opt;
+                    optBtn.onclick = () => selectOption(qIndex, optIndex);
+                    optionsContainer.appendChild(optBtn);
+                });
+
+                questionDiv.appendChild(optionsContainer);
+                container.appendChild(questionDiv);
+            });
+        }
+
+        function selectOption(qIndex, optIndex) {
+            if (quizSubmitted) return; // Prevent changing after submit
+
+            // Update state
+            userAnswers[qIndex] = optIndex;
+
+            // Update UI
+            quizData[qIndex].options.forEach((_, idx) => {
+                const btn = document.getElementById(`q${qIndex}_opt${idx}`);
+                if (idx === optIndex) {
+                    btn.classList.add('selected');
+                } else {
+                    btn.classList.remove('selected');
+                }
+            });
+        }
+
+        function checkQuiz() {
+            if (quizSubmitted) return;
+
+            // Check if all answered
+            if (userAnswers.includes(null)) {
+                // Custom simple alert alternative
+                const resultDiv = document.getElementById('quiz-result');
+                resultDiv.textContent = "Harap jawab semua soal terlebih dahulu.";
+                resultDiv.className = "mt-4 font-bold text-sm text-red-500 block";
+                return;
+            }
+
+            quizSubmitted = true;
+            let score = 0;
+
+            quizData.forEach((q, qIndex) => {
+                const correctIdx = q.correctAnswer;
+                const userIdx = userAnswers[qIndex];
+
+                // Show correct/wrong colors
+                const userBtn = document.getElementById(`q${qIndex}_opt${userIdx}`);
+                const correctBtn = document.getElementById(`q${qIndex}_opt${correctIdx}`);
+
+                userBtn.classList.remove('selected');
+
+                if (userIdx === correctIdx) {
+                    score += 20; // 5 questions = 20 pts each
+                    userBtn.classList.add('correct');
+                    // Add checkmark
+                    userBtn.innerHTML += ' <span class="float-right">✓</span>';
+                } else {
+                    userBtn.classList.add('wrong');
+                    // Add X mark
+                    userBtn.innerHTML += ' <span class="float-right">✗</span>';
+                    
+                    // Highlight correct answer
+                    correctBtn.classList.add('correct');
+                }
+            });
+
+            // Hide submit button, show score
+            document.getElementById('btn-submit-quiz').classList.add('hidden');
+            const resultDiv = document.getElementById('quiz-result');
+            
+            let message = "";
+            let colorClass = "";
+            if(score === 100) { message = "Luar Biasa! Pemahamanmu sangat baik."; colorClass = "text-green-600"; }
+            else if (score >= 60) { message = "Bagus! Terus tingkatkan belajarmu."; colorClass = "text-blue-600"; }
+            else { message = "Jangan menyerah! Coba baca kembali uraian materi."; colorClass = "text-orange-600"; }
+
+            resultDiv.innerHTML = `Skor Anda: <span class="text-2xl">${score}</span>/100<br><span class="text-sm font-normal ${colorClass}">${message}</span>`;
+            resultDiv.className = "mt-4 font-bold text-lg block fade-in text-gray-800";
+        }
+
+        // Initialize quiz on load
+        window.onload = () => {
+            renderQuiz();
+        };
+
+    </script>
+</body>
+</html>
